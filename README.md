@@ -4,7 +4,7 @@
 
 [Explore the live GridCast dashboard](https://ianwambaire-urbanelectricityconsumptionforecasting-app-puqyec.streamlit.app/) · [Compare models](#results) · [Run locally](#setup)
 
-![GridCast overview showing the forecast inputs and ensemble approach](docs/screenshots/overview.jpg)
+![GridCast overview showing the forecast inputs and ensemble approach](docs/screenshots/overview.png)
 
 ## Forecast design
 
@@ -30,7 +30,7 @@ The **Voting Regressor** achieved the best overall performance.
 
 The ensemble also achieved a mean absolute error of **2,442.66**. XGBoost came close, with an RMSE only 1.6% higher. These scores describe a historical test period in one city.
 
-![Model Results comparing six approaches on the same test period](docs/screenshots/models.jpg)
+![Model Results comparing six approaches on the same test period](docs/screenshots/models.png)
 
 ## Dashboard walkthrough
 
@@ -38,19 +38,19 @@ The ensemble also achieved a mean absolute error of **2,442.66**. XGBoost came c
 
 Compare the ensemble forecast against observed demand on the held-out period.
 
-![Prediction Results showing actual and predicted consumption](docs/screenshots/predictions.jpg)
+![Prediction Results showing actual and predicted consumption](docs/screenshots/predictions.png)
 
 ### Consumption Analysis
 
 Explore peak hours and compare demand patterns across the day.
 
-![Consumption Analysis showing demand patterns and peak hour](docs/screenshots/analysis.jpg)
+![Consumption Analysis showing demand patterns and peak hour](docs/screenshots/analysis.png)
 
 ### Dataset Explorer
 
 Inspect individual readings, summary statistics and column definitions.
 
-![Dataset Explorer showing the Tetouan data preview](docs/screenshots/dataset.jpg)
+![Dataset Explorer showing the Tetouan data preview](docs/screenshots/dataset.png)
 
 ## Project files
 
