@@ -1,36 +1,19 @@
 # Urban Electricity Consumption Forecasting
 
-A machine learning project that predicts total urban electricity consumption **one hour ahead** using weather, time, and recent demand data.
+**GridCast forecasts electricity demand one hour ahead** across three zones in Tetouan, Morocco. The ensemble reduced test RMSE by **41%** compared with assuming demand stays at its current level. Its mean absolute percentage error was **3.98%**.
 
-The project uses the Tetouan City Power Consumption dataset and compares several regression models, including a Voting Regressor ensemble.
+[Explore the live GridCast dashboard](https://ianwambaire-urbanelectricityconsumptionforecasting-app-puqyec.streamlit.app/) · [Compare models](#results) · [Run locally](#setup)
 
-## Live Dashboard
+![GridCast overview showing the forecast inputs and ensemble approach](docs/screenshots/overview.jpg)
 
-[Open the Streamlit Dashboard](https://ianwambaire-urbanelectricityconsumptionforecasting-app-puqyec.streamlit.app/)
+## Forecast design
 
-## Dataset
+A utility planning for the next hour needs to know whether demand will rise or fall. GridCast estimates the combined consumption of all three zones six readings ahead.
 
-The project uses a public secondary dataset containing:
-
-- 52,416 records
-- 10-minute recording intervals
-- weather variables
-- electricity consumption from three zones
-
-The three zones are combined to create total electricity consumption.
-
-## Models
-
-The following approaches were evaluated:
-
-- Naive Baseline
-- Linear Regression
-- Random Forest
-- Gradient Boosting
-- XGBoost
-- Voting Regressor
-
-The data was split chronologically, with the earlier 80% used for training and the later 20% used for testing.
+- **Data** — The [UCI Power Consumption of Tetouan City dataset](https://archive.ics.uci.edu/dataset/849/power+consumption+of+tetouan+city) contains 52,416 observations at 10-minute intervals.
+- **Inputs** — Weather, calendar features, current demand, demand 10, 30 and 60 minutes earlier, and the mean of the previous six readings.
+- **Evaluation** — The first 80% of the prepared series trains the models. The final 20% tests forecasts on later observations. The persistence baseline uses the current reading as its forecast.
+- **Ensemble** — The Voting Regressor averages predictions from Random Forest, Gradient Boosting and XGBoost.
 
 ## Results
 
@@ -45,23 +28,35 @@ The **Voting Regressor** achieved the best overall performance.
 | Linear Regression | 4,656.03 | 0.8911 | 4.85% |
 | Naive Baseline | 5,935.21 | 0.8231 | 6.46% |
 
-The Voting Regressor reduced RMSE by approximately **41%** compared with the naive baseline.
+The ensemble also achieved a mean absolute error of **2,442.66**. XGBoost came close, with an RMSE only 1.6% higher. These scores describe a historical test period in one city.
 
-## Dashboard
+![Model Results comparing six approaches on the same test period](docs/screenshots/models.jpg)
 
-The Streamlit dashboard includes:
+## Dashboard walkthrough
 
-- project overview
-- dataset exploration
-- electricity consumption analysis
-- model comparison
-- actual vs predicted test results
+### Prediction Results
 
-Run the dashboard locally with:
+Compare the ensemble forecast against observed demand on the held-out period.
 
-```bash
-streamlit run app.py
-```
+![Prediction Results showing actual and predicted consumption](docs/screenshots/predictions.jpg)
+
+### Consumption Analysis
+
+Explore peak hours and compare demand patterns across the day.
+
+![Consumption Analysis showing demand patterns and peak hour](docs/screenshots/analysis.jpg)
+
+### Dataset Explorer
+
+Inspect individual readings, summary statistics and column definitions.
+
+![Dataset Explorer showing the Tetouan data preview](docs/screenshots/dataset.jpg)
+
+## Project files
+
+- [Feature engineering](src/feature_engineering.py) builds the lag features and one-hour target.
+- [Training and evaluation](train_model.py) compares models and exports predictions.
+- [Streamlit app](app.py) prepares the data for the [GridCast interface](gridcast.html).
 
 ## Setup
 
@@ -84,7 +79,7 @@ For Windows:
 
 ## Technologies
 
-Python, Pandas, Scikit-learn, XGBoost, Plotly and Streamlit.
+Python, Pandas, scikit-learn, XGBoost, Plotly and Streamlit.
 
 ## Team
 
